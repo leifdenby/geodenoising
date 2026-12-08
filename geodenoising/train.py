@@ -94,19 +94,19 @@ class BenchmarkingDataModule(pl.LightningDataModule):
             self.dp_test = create_benchmarking_pipeline(filepaths, **kwargs)
 
     def train_dataloader(self):
-        # batching already done in datapipe
+        # batching already done in the dataset
         return DataLoader(
             self.dp_train, batch_size=None, num_workers=self.n_dataloader_workers
         )
 
     def val_dataloader(self):
-        # batching already done in datapipe
+        # batching already done in the dataset
         return DataLoader(
             self.dp_val, batch_size=None, num_workers=self.n_dataloader_workers
         )
 
     def test_dataloader(self):
-        # batching already done in datapipe
+        # batching already done in the dataset
         return DataLoader(
             self.dp_test, batch_size=None, num_workers=self.n_dataloader_workers
         )
