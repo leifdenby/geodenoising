@@ -2,12 +2,12 @@
 Data pipeline for benchmarking the denoisers on LES fields with added noise,
 built on plain `torch.utils.data` and xbatcher.
 
-This is a port of the `torchdata.datapipes` pipeline (kept for now in
-`les_benchmark_datapipes.py`) that reproduces it exactly: for the same torch
-and numpy random states both yield identical batches (checked in
-`tests/test_les_benchmark_equivalence.py`). As before, each pass over a
-dataset reshuffles the tiles (with a seed drawn from torch's global RNG) and
-draws fresh noise (from numpy's global RNG).
+This is a port of the original `torchdata.datapipes` pipeline. On the
+2022-12 stack both yielded identical batches for the same torch and numpy
+random states; that equivalence test was removed together with the datapipe
+version (see the git history, PR #10). As in the datapipe version, each pass
+over a dataset reshuffles the tiles (with a seed drawn from torch's global
+RNG) and draws fresh noise (from numpy's global RNG).
 
 The stream of batches is built as:
 

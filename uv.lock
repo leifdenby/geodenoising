@@ -57,15 +57,6 @@ constraints = [
 ]
 
 [[package]]
-name = "affine"
-version = "2.3.1"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/b0/79/45a28f8921a4f3d7232834877efa8b5203e2b0a7be03e655facb4424aed7/affine-2.3.1.tar.gz", hash = "sha256:d676de66157ad6af99ffd94e0f54e89dfc35b0fb7252ead2ed0ad2dca431bdd0", size = 15556 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/2e/59/a566d4a1bc3711e55097582ef7858595cd22ec2d4b3bfa96af60e4f12a39/affine-2.3.1-py2.py3-none-any.whl", hash = "sha256:de17839ff05e965580870c3b15e14cefd7992fa05dba9202a0879bbed0c171e4", size = 16161 },
-]
-
-[[package]]
 name = "aiohttp"
 version = "3.8.3"
 source = { registry = "https://pypi.org/simple" }
@@ -349,30 +340,6 @@ wheels = [
 ]
 
 [[package]]
-name = "click-plugins"
-version = "1.1.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "click" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/5f/1d/45434f64ed749540af821fd7e42b8e4d23ac04b1eda7c26613288d6cd8a8/click-plugins-1.1.1.tar.gz", hash = "sha256:46ab999744a9d831159c3411bb0c79346d94a444df9a3a3742e9ed63645f264b", size = 8164 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/e9/da/824b92d9942f4e472702488857914bdd50f73021efea15b4cad9aca8ecef/click_plugins-1.1.1-py2.py3-none-any.whl", hash = "sha256:5d262006d3222f5057fd81e1623d4443e41dcda5dc815c06b442aa3c02889fc8", size = 7497 },
-]
-
-[[package]]
-name = "cligj"
-version = "0.7.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "click" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/ea/0d/837dbd5d8430fd0f01ed72c4cfb2f548180f4c68c635df84ce87956cff32/cligj-0.7.2.tar.gz", hash = "sha256:a4bc13d623356b373c2c27c53dbd9c68cae5d526270bfa71f6c6fa69669c6b27", size = 9803 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/73/86/43fa9f15c5b9fb6e82620428827cd3c284aa933431405d1bcf5231ae3d3e/cligj-0.7.2-py3-none-any.whl", hash = "sha256:c1ca117dbce1fe20a5809dc96f01e1c2840f6dcc939b3ddbb1111bf330ba82df", size = 7069 },
-]
-
-[[package]]
 name = "cloudpickle"
 version = "2.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -573,10 +540,8 @@ dependencies = [
     { name = "setuptools" },
     { name = "torch", version = "1.13.1", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or sys_platform == 'darwin'" },
     { name = "torch", version = "1.13.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')" },
-    { name = "torchdata" },
     { name = "xarray" },
     { name = "xbatcher" },
-    { name = "zen3geo" },
 ]
 
 [package.dev-dependencies]
@@ -598,10 +563,8 @@ requires-dist = [
     { name = "pytorch-lightning", specifier = "==1.8.5.post0" },
     { name = "setuptools", specifier = "==65.6.3" },
     { name = "torch", specifier = "==1.13.1", index = "https://download.pytorch.org/whl/cpu" },
-    { name = "torchdata", specifier = "==0.5.1" },
     { name = "xarray", specifier = "==2022.12.0" },
     { name = "xbatcher", specifier = "==0.2.0" },
-    { name = "zen3geo", specifier = "==0.5.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1275,18 +1238,6 @@ wheels = [
 ]
 
 [[package]]
-name = "portalocker"
-version = "2.6.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "pywin32", marker = "sys_platform == 'win32'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/a6/5c/57ef8091f9f1d01bf5413fcd0fd1f2f255f45536e42bfd34bc45b6cc2786/portalocker-2.6.0.tar.gz", hash = "sha256:964f6830fb42a74b5d32bce99ed37d8308c1d7d44ddf18f3dd89f4680de97b39", size = 20066 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/2a/59/dab72d0b8859a410a83dcaffb84781ffc467651b79c827a435c8945add05/portalocker-2.6.0-py2.py3-none-any.whl", hash = "sha256:102ed1f2badd8dec9af3d732ef70e94b215b85ba45a8d7ff3c0003f19b442f4e", size = 15447 },
-]
-
-[[package]]
 name = "pre-commit"
 version = "4.6.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1390,33 +1341,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pyparsing"
-version = "3.0.9"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/71/22/207523d16464c40a0310d2d4d8926daffa00ac1f5b1576170a32db749636/pyparsing-3.0.9.tar.gz", hash = "sha256:2b020ecf7d21b687f219b71ecad3631f644a47f01403fa1d1036b0c6416d70fb", size = 1999906 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/6c/10/a7d0fa5baea8fe7b50f448ab742f26f52b80bfca85ac2be9d35cdd9a3246/pyparsing-3.0.9-py3-none-any.whl", hash = "sha256:5026bae9a10eeaefb61dab2f09052b9f4307d44aee4eda64b309723d8d206bbc", size = 98338 },
-]
-
-[[package]]
-name = "pyproj"
-version = "3.4.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "certifi" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/c0/fc/fd53e45d2ad5862d32ab8614e70c3c1f52a8e0d8bd243ee6a23b6a481b4a/pyproj-3.4.1.tar.gz", hash = "sha256:261eb29b1d55b1eb7f336127344d9b31284d950a9446d1e0d1c2411f7dd8e3ac", size = 217916 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/6a/c4/477a922e795f502b255905e1d88e437743e42b4d9a016fc2f362fc0240e2/pyproj-3.4.1-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:e463c687007861a9949909211986850cfc2e72930deda0d06449ef2e315db534", size = 8395908 },
-    { url = "https://files.pythonhosted.org/packages/50/29/2741cb1d6908098f2600fb3ad27ac5ad775e0f3cb8bcb060f1d3a7074ddc/pyproj-3.4.1-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:2f87f16b902c8b2af007295c63a435f043db9e40bd45e6f96962c7b8cd08fdb5", size = 5658406 },
-    { url = "https://files.pythonhosted.org/packages/ee/a4/ad16d7aad20d22bed140f2d86c203566780b9ba7f2f573c36970dba50650/pyproj-3.4.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:c60d112d8f1621a606b7f2adb0b1582f80498e663413d2ba9f5df1c93d99f432", size = 5872914 },
-    { url = "https://files.pythonhosted.org/packages/95/28/a160f9eff1939230ae8903ebfc56028a956ae7330b9fc40df644ac065b86/pyproj-3.4.1-cp310-cp310-manylinux_2_17_i686.manylinux2014_i686.whl", hash = "sha256:f38dea459e22e86326b1c7d47718a3e10c7a27910cf5eb86ea2679b8084d0c4e", size = 7728346 },
-    { url = "https://files.pythonhosted.org/packages/1c/20/dc15bf1501a5c8929bfca6379d70f867c1238725c5f7e486bda318fac0c7/pyproj-3.4.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:5a53acbde511a7a9e1873c7f93c68f35b8c3653467b77195fe18e847555dcb7a", size = 7688902 },
-    { url = "https://files.pythonhosted.org/packages/f1/c6/0ccecbcaf19c2d54c17231a1cc902029e025c095ae5843f835ce8db99a43/pyproj-3.4.1-cp310-cp310-win32.whl", hash = "sha256:0c7b32382ae22a9bf5b690d24c7b4c0fb89ba313c3a91ef1a8c54b50baf10954", size = 4430365 },
-    { url = "https://files.pythonhosted.org/packages/65/2a/91a8315eeb1e6755476c66d7b90e994dff8c5692502068fbe4a594dafa77/pyproj-3.4.1-cp310-cp310-win_amd64.whl", hash = "sha256:6bdac3bc1899fcc4021be06d303b342923fb8311fe06f8d862c348a1a0e78b41", size = 4839409 },
-]
-
-[[package]]
 name = "pyrsistent"
 version = "0.20.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1502,16 +1426,6 @@ wheels = [
 ]
 
 [[package]]
-name = "pywin32"
-version = "312"
-source = { registry = "https://pypi.org/simple" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/fe/1b/9cfdeac80ee45bebbbcb31f1b7b99a0d81a1c72de48d837be984e0e88b1d/pywin32-312-cp310-cp310-win32.whl", hash = "sha256:772235332b5d1024c696f11cea1ae4be7930f0a8b894bb43db14e3f435f1ff7e", size = 6361387 },
-    { url = "https://files.pythonhosted.org/packages/33/b1/7afc96d041d982c27bc2df6f853d43f01fd273e3d39d04be3647ddeb533d/pywin32-312-cp310-cp310-win_amd64.whl", hash = "sha256:5dbc35d2b5320dc07f25fa31269cfb767471002b17de5eb067d03da68c7cb2db", size = 6926780 },
-    { url = "https://files.pythonhosted.org/packages/ce/3a/4140da9ad54108e517f4a16b2d83da3033e08662144623e1239587cb7db6/pywin32-312-cp310-cp310-win_arm64.whl", hash = "sha256:3020656e34f1cf7faeb7bccd2b84653a607c6ff0c55ada85e6487d61716deabd", size = 4307203 },
-]
-
-[[package]]
 name = "pywinpty"
 version = "3.1.2"
 source = { registry = "https://pypi.org/simple" }
@@ -1575,28 +1489,6 @@ wheels = [
 ]
 
 [[package]]
-name = "rasterio"
-version = "1.3.4"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "affine" },
-    { name = "attrs" },
-    { name = "certifi" },
-    { name = "click" },
-    { name = "click-plugins" },
-    { name = "cligj" },
-    { name = "numpy" },
-    { name = "setuptools" },
-    { name = "snuggs" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/3b/5a/c4111c37c4a45fc41adc91e7fc45cff6da6213e977920e43b9274e1dd7e0/rasterio-1.3.4.tar.gz", hash = "sha256:5a8771405276ecf00b8ee927bd0a81ec21778dcfc97e4a37d0b388f10c9a41a8", size = 406425 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/46/53/bb6e7bf5ce07fe24641c7e8b6bb0b973d056715a10ba6d5e19c527804c18/rasterio-1.3.4-cp310-cp310-macosx_10_15_x86_64.whl", hash = "sha256:abd2d182a7b41910745c3a5eab713fcf39a1eba75edb29cec64d7fe8c4f04584", size = 30902849 },
-    { url = "https://files.pythonhosted.org/packages/20/59/eac37a511d46fc949020a2e083f94d293c56f8120fb63717927cb099bc42/rasterio-1.3.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:c63038d135dbd0abadda5959d08da6300c966995c51c04e4132d3dfa8a07d6d1", size = 20857183 },
-    { url = "https://files.pythonhosted.org/packages/dc/22/edc22f65fa352e850faa70c5cd4ef50b37b632e5b5e394f28d9dc3a05321/rasterio-1.3.4-cp310-cp310-win_amd64.whl", hash = "sha256:8c574b4a993682c2d667f30aab377c74a8fefe9ab2319c48ad23bec19e4ca637", size = 22151391 },
-]
-
-[[package]]
 name = "requests"
 version = "2.28.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1633,21 +1525,6 @@ wheels = [
 ]
 
 [[package]]
-name = "rioxarray"
-version = "0.13.2"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "packaging" },
-    { name = "pyproj" },
-    { name = "rasterio" },
-    { name = "xarray" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/97/73/b83ca5e180caf64a8065ae739b7cc14d69fb7461d2ca42b320ba75609db4/rioxarray-0.13.2.tar.gz", hash = "sha256:b7ca8897f3e38d3a95d771eef792a0a88ad2e4034aefe80105f90391ba737d09", size = 52057 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/74/63/5c7afe064a55c09392f1b7501fc00dfa67c962cc7d9493c5e904e6bb9524/rioxarray-0.13.2-py3-none-any.whl", hash = "sha256:bb9f3b335ccf66c6ea7912b12c2f73e098ded232493318454f8ad20f1688054a", size = 53301 },
-]
-
-[[package]]
 name = "send2trash"
 version = "2.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -1681,19 +1558,6 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/a2/87/a6771e1546d97e7e041b6ae58d80074f81b7d5121207425c964ddf5cfdbd/sniffio-1.3.1.tar.gz", hash = "sha256:f4324edc670a0f49750a81b895f35c3adb843cca46f0530f79fc1babb23789dc", size = 20372 }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/e9/44/75a9c9421471a6c4805dbf2356f7c181a29c1879239abab1ea2cc8f38b40/sniffio-1.3.1-py3-none-any.whl", hash = "sha256:2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2", size = 10235 },
-]
-
-[[package]]
-name = "snuggs"
-version = "1.4.7"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "numpy" },
-    { name = "pyparsing" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/93/19/0d11ab370735dde61076a0e41644e5593821776e69e3b0344626cfa0e56a/snuggs-1.4.7.tar.gz", hash = "sha256:501cf113fe3892e14e2fee76da5cd0606b7e149c411c271898e6259ebde2617b", size = 8196 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/cc/0e/d27d6e806d6c0d1a2cfdc5d1f088e42339a0a54a09c3343f7f81ec8947ea/snuggs-1.4.7-py3-none-any.whl", hash = "sha256:988dde5d4db88e9d71c99457404773dabcc7a1c45971bfbe81900999942d9f07", size = 5370 },
 ]
 
 [[package]]
@@ -1805,24 +1669,6 @@ dependencies = [
 wheels = [
     { url = "https://download-r2.pytorch.org/whl/cpu/torch-1.13.1%2Bcpu-cp310-cp310-linux_x86_64.whl", hash = "sha256:11692523b87c45b79ddfb5148b12a713d85235d399915490d94e079521f7e014" },
     { url = "https://download-r2.pytorch.org/whl/cpu/torch-1.13.1%2Bcpu-cp310-cp310-win_amd64.whl", hash = "sha256:207ab3700cd9c4349f4fd1892597eb3d385eb78221c0f2974ec54b8ea903aa00" },
-]
-
-[[package]]
-name = "torchdata"
-version = "0.5.1"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "portalocker" },
-    { name = "requests" },
-    { name = "torch", version = "1.13.1", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine == 'aarch64' and sys_platform == 'linux') or sys_platform == 'darwin'" },
-    { name = "torch", version = "1.13.1+cpu", source = { registry = "https://download.pytorch.org/whl/cpu" }, marker = "(platform_machine != 'aarch64' and sys_platform == 'linux') or (sys_platform != 'darwin' and sys_platform != 'linux')" },
-    { name = "urllib3" },
-]
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/00/40/7e3b98a680a2643743fbac3229fc8630b8bd27121e5f22271e4ada53c8d3/torchdata-0.5.1-cp310-cp310-macosx_10_13_x86_64.whl", hash = "sha256:07617e1a85c2fb22775530360166c16eba3bb962eaa68cde9f4e63ff93a8b5dc", size = 1631851 },
-    { url = "https://files.pythonhosted.org/packages/ee/b3/d9953addd1ab800ff8f171b9b79159732cf2fba982a9af9b9986406a1087/torchdata-0.5.1-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:63f6996499a78ce12f45be643891cbff9f2939032a3796870837eb07db5736ab", size = 1544973 },
-    { url = "https://files.pythonhosted.org/packages/01/db/c2ff844e6e9f751f5e37083b04e53a60f68f2363bb08c4f7c132ebf7b7d9/torchdata-0.5.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:88b8cf9bdd01ac7bb484074579f92a5f3a6a06c18881d5e521f92c5664ef7e23", size = 4587561 },
-    { url = "https://files.pythonhosted.org/packages/de/23/4d5dce7e921492b69d3cbe6ffb1608c122c7053cb64425f0ecef38498c58/torchdata-0.5.1-cp310-cp310-win_amd64.whl", hash = "sha256:3aad96adc68119cb5243d8088cf6a20b6f93ffedcc3feda3a9ea819aa7421da1", size = 1181791 },
 ]
 
 [[package]]
@@ -2028,17 +1874,4 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/06/04/add788ffdf590fd8d7aa93bd0add24d369fbf864548adf80bab8c8587bd3/yarl-1.8.2-cp310-cp310-musllinux_1_1_x86_64.whl", hash = "sha256:cfa2bbca929aa742b5084fd4663dd4b87c191c844326fcb21c3afd2d11497f80", size = 248149 },
     { url = "https://files.pythonhosted.org/packages/3e/da/942a19605c385e887a0ed784429d95a608a54cd0aa8dc9b44396bc8b57f5/yarl-1.8.2-cp310-cp310-win32.whl", hash = "sha256:b05df9ea7496df11b710081bd90ecc3a3db6adb4fee36f6a411e7bc91a18aa42", size = 52542 },
     { url = "https://files.pythonhosted.org/packages/5e/81/6691d7dd1c6ca607a4d6804557e6e0bf43dd52ad8ae2bf8bdca2e5cce54d/yarl-1.8.2-cp310-cp310-win_amd64.whl", hash = "sha256:24ad1d10c9db1953291f56b5fe76203977f1ed05f82d09ec97acb623a7976574", size = 56056 },
-]
-
-[[package]]
-name = "zen3geo"
-version = "0.5.0"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "rioxarray" },
-    { name = "torchdata" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/7b/33/0b3c06aede6a32baf9020216872a70b9b931a90d986703bf4f8eb41cc492/zen3geo-0.5.0.tar.gz", hash = "sha256:1f32f0542af7d115142ada2ec4a8c76e2e90b76755ba91ba3564de36bcf22a61", size = 16467 }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b1/38/d64b2f9b80887fd697f8a50a8269f92b560836f0a7e59f573ac906c92a9d/zen3geo-0.5.0-py3-none-any.whl", hash = "sha256:778a31564a48f0d77e1025b4bce950fbc4f558ebc5452941712d575fdd3dd8db", size = 22633 },
 ]
