@@ -8,10 +8,16 @@ concentration below cloud in Earth's atmosphere.
 
 The project is managed with [uv](https://docs.astral.sh/uv/). The
 dependencies are pinned to the 2022-12 stack (Python 3.10, torch 1.13,
-torchdata 0.5, pytorch-lightning 1.8); current torchdata (>= 0.10) no longer
-contains `torchdata.datapipes`, which this package uses. `uv.lock` holds the
-exact versions, and torch is installed as the CPU-only build from the PyTorch
-package index.
+torchdata 0.5, pytorch-lightning 1.8). `uv.lock` holds the exact versions,
+and torch is installed as the CPU-only build from the PyTorch package index.
+
+The LES benchmark data pipeline (`geodenoising/data/les_benchmark.py`) uses
+plain `torch.utils.data` and xbatcher. The original `torchdata.datapipes`
+version is kept in `geodenoising/data/les_benchmark_datapipes.py` only for
+`tests/test_les_benchmark_equivalence.py`, which checks that both yield the
+same batches; current torchdata (>= 0.10) no longer contains
+`torchdata.datapipes`, so torchdata and zen3geo are needed until that is
+removed.
 
 ```bash
 uv sync
