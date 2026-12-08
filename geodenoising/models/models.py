@@ -1,8 +1,8 @@
 """
-Denoising models implemented as `pytorch_lightning.LightningModule`s so that
+Denoising models implemented as `lightning.pytorch.LightningModule`s so that
 the loss and training loop is stored with the model
 """
-import pytorch_lightning as pl
+import lightning.pytorch as pl
 from torch import nn, optim
 
 from .ssdn.noise_network import NoiseNetwork

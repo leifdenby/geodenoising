@@ -3,9 +3,9 @@ tests for creating dataset for benchmark and running benchmark training
 """
 import tempfile
 
+import lightning.pytorch as pl
 import numpy as np
 import pytest
-import pytorch_lightning as pl
 import torch
 import xarray as xr
 
@@ -135,7 +135,8 @@ def test_train():
         trainer = pl.Trainer(
             max_epochs=3,
             accelerator="auto",
-            devices=1 if torch.cuda.is_available() else None,
+            # one GPU if there is one, otherwise one CPU process
+            devices=1,
         )
 
         trainer.fit(model=model, train_dataloaders=dm)

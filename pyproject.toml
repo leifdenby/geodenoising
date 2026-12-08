@@ -8,29 +8,31 @@ dynamic = ["version"]
 description = "Denoising for geophysical applications"
 readme = "README.md"
 authors = [{ name = "Leif Denby", email = "leif@denby.eu" }]
-# The 2022 stack (torch 1.13, torchdata 0.5) was tested on Python 3.10 only
-requires-python = "==3.10.*"
-# Direct dependencies pinned to the versions in requirements/test-2022-12.txt
-# (newest releases on 2022-12-17). Current torchdata (>= 0.10) no longer has
-# `torchdata.datapipes`, so these must not float.
+# numpy >= 2.3 and xarray >= 2025.x require Python >= 3.12
+requires-python = ">=3.12"
+# uv.lock records the exact versions. The 2022-12 stack (Python 3.10,
+# torch 1.13, torchdata 0.5) is kept only in requirements/test-2022-12.txt.
 dependencies = [
-    "netcdf4==1.6.2",
-    "numpy==1.23.5",
-    "pytorch-lightning==1.8.5.post0",
-    # pytorch-lightning 1.8 imports pkg_resources at import time
-    "setuptools==65.6.3",
-    "torch==1.13.1",
-    "torchdata==0.5.1",
-    "xarray==2022.12.0",
-    "xbatcher==0.2.0",
-    "zen3geo==0.5.0",
+    "lightning>=2.6",
+    "netcdf4>=1.7",
+    "numpy>=2.0",
+    # Lightning >= 1.9 no longer installs tensorboardX and falls back to a CSV
+    # logger without it; keep TensorBoard as the default logger, as on the
+    # 2022 stack
+    "tensorboard>=2.20",
+    # The PyTorch cu130 index (used on linux aarch64, see [tool.uv.sources])
+    # has no torch 2.15 yet, so stay on 2.14 for every platform to keep the
+    # CPU and CUDA environments on the same torch version.
+    "torch>=2.14.1,<2.15",
+    "xarray>=2025.1",
+    "xbatcher>=0.4",
 ]
 
 [project.urls]
 Homepage = "https://github.com/leifdenby/geodenoising"
 
 [dependency-groups]
-test = ["pytest==7.2.0"]
+test = ["pytest>=9"]
 dev = [
     { include-group = "test" },
     "pre-commit",
@@ -42,67 +44,28 @@ dev = [
 
 [tool.uv]
 default-groups = ["test", "dev"]
-# Pin the transitive runtime dependencies to requirements/test-2022-12.txt too,
-# so that uv.lock reproduces that environment. (`exclude-newer` can't be used
-# for this: it also drops every torch wheel on the PyTorch index, which
-# publishes no upload dates.) The nvidia-*-cu11 pins are left out because the
-# CPU torch build doesn't need them.
-constraint-dependencies = [
-    "affine==2.3.1",
-    "aiohttp==3.8.3",
-    "aiosignal==1.3.1",
-    "async-timeout==4.0.2",
-    "attrs==22.1.0",
-    "certifi==2022.12.7",
-    "cftime==1.6.2",
-    "charset-normalizer==2.1.1",
-    "click==8.1.3",
-    "click-plugins==1.1.1",
-    "cligj==0.7.2",
-    "cloudpickle==2.2.0",
-    "dask==2022.12.1",
-    "exceptiongroup==1.0.4",
-    "frozenlist==1.3.3",
-    "fsspec==2022.11.0",
-    "idna==3.4",
-    "iniconfig==1.1.1",
-    "lightning-utilities==0.4.2",
-    "locket==1.0.0",
-    "multidict==6.0.3",
-    "packaging==22.0",
-    "pandas==1.5.2",
-    "partd==1.3.0",
-    "pluggy==1.0.0",
-    "portalocker==2.6.0",
-    "protobuf==3.20.1",
-    "pyparsing==3.0.9",
-    "pyproj==3.4.1",
-    "python-dateutil==2.8.2",
-    "pytz==2022.6",
-    "pyyaml==6.0",
-    "rasterio==1.3.4",
-    "requests==2.28.1",
-    "rioxarray==0.13.2",
-    "six==1.16.0",
-    "snuggs==1.4.7",
-    "tensorboardx==2.5.1",
-    "tomli==2.0.1",
-    "toolz==0.12.0",
-    "torchmetrics==0.11.0",
-    "tqdm==4.64.1",
-    "typing-extensions==4.4.0",
-    "urllib3==1.26.13",
-    "wheel==0.38.4",
-    "yarl==1.8.2",
-]
 
-# CPU-only torch wheels, for CI on GitHub's runners and for denby.eu
+# Where torch comes from:
+# - linux aarch64 (spark, NVIDIA GB10): CUDA 13.0 wheels from the PyTorch cu130
+#   index. spark's driver (580.x) supports CUDA 13.0, so PyPI's default torch
+#   (built for a newer CUDA) is not used. Don't pass
+#   `--index-strategy unsafe-best-match`: it would let uv pick PyPI's build.
+# - everything else (CI on GitHub's runners, denby.eu, x86_64 in general,
+#   macOS): CPU-only wheels from the PyTorch CPU index.
 [tool.uv.sources]
-torch = { index = "pytorch-cpu" }
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform == 'linux' and platform_machine == 'aarch64'" },
+    { index = "pytorch-cpu", marker = "sys_platform != 'linux' or platform_machine != 'aarch64'" },
+]
 
 [[tool.uv.index]]
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
 explicit = true
 
 [tool.setuptools.packages.find]

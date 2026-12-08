@@ -3,10 +3,15 @@
 # `main`). The unpinned install in setup.cfg no longer works: torchdata>=0.10
 # removed `torchdata.datapipes`, which geodenoising and zen3geo rely on.
 #
-# The project is now managed with uv (pyproject.toml + uv.lock, see README),
-# and pyproject.toml pins the same versions. This file is kept as a record of
-# the 2022-12 environment. It differs from uv.lock only in using the PyPI
-# torch wheel, with its CUDA runtime, where uv.lock uses the CPU build.
+# ONLY FOR REPRODUCING THE 2022 SETUP. The project has since moved to a
+# current stack (Python >= 3.12, torch 2.14, Lightning 2.6; pyproject.toml +
+# uv.lock, see README), and the current code does not run in this
+# environment. Use this file with a checkout from before that upgrade: the
+# uv-managed 2022 stack of PR #9/#10 (branch `agent/port-off-torchdata`), or
+# commit 07c591f, the last commit on the 2022 stack, which also has the
+# torchdata datapipe pipeline removed. The uv.lock of those commits pinned the
+# same versions as this file, except that it used the CPU build of torch
+# where this file has the PyPI torch wheel with its CUDA runtime.
 #
 # Tested on Linux x86_64 with Python 3.10 (2026-11-25). The nvidia-*-cu11 pins
 # are the CUDA 11.7 runtime that the PyPI torch 1.13.1 wheel pulls in on

@@ -4,9 +4,9 @@ added noise
 """
 from pathlib import Path
 
-import pytorch_lightning as pl
+import lightning.pytorch as pl
 import torch
-from pytorch_lightning.callbacks.progress import TQDMProgressBar
+from lightning.pytorch.callbacks.progress import TQDMProgressBar
 from torch.utils.data import DataLoader
 
 from .data.les_benchmark import (
@@ -108,7 +108,9 @@ def main():
         max_epochs=3,
         callbacks=[TQDMProgressBar(refresh_rate=20)],
         accelerator="auto",
-        devices=1 if torch.cuda.is_available() else None,
+        # one GPU if there is one, otherwise one CPU process (Lightning >= 2
+        # no longer accepts `devices=None`)
+        devices=1,
     )
 
     trainer.fit(model=model, train_dataloaders=dm)
